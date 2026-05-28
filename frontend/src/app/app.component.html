@@ -1,0 +1,43 @@
+<main class="kiosk-container">
+  <section class="kiosk-card">
+    <div class="kiosk-header">
+      <h1>Kiosco de Acceso</h1>
+      <p>Ingrese su código de afiliado para registrar su entrada</p>
+    </div>
+
+    <div class="form-group">
+      <label for="accessCode">Código de acceso</label>
+
+      <input
+        id="accessCode"
+        type="text"
+        [(ngModel)]="accessCode"
+        placeholder="Ej. 1234"
+        maxlength="20"
+        autocomplete="off"
+        [disabled]="isLoading"
+        (keyup.enter)="onCheckIn()"
+      />
+    </div>
+
+    <button
+      type="button"
+      class="check-in-button"
+      [disabled]="isLoading || !accessCode.trim()"
+      (click)="onCheckIn()"
+    >
+      {{ isLoading ? 'Validando...' : 'Ingresar' }}
+    </button>
+
+    <div
+      *ngIf="message"
+      class="message-box"
+      [ngClass]="{
+        'success-message': messageType === 'success',
+        'error-message': messageType === 'error'
+      }"
+    >
+      {{ message }}
+    </div>
+  </section>
+</main>
